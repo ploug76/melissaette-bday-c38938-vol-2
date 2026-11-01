@@ -20,16 +20,16 @@ function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2)
  else{VV=clamp(Math.round(540*Math.min(1,(W/H)/2.6)),440,540);S=H/VV;gameH=H;gameTop=0}
  VW=W/S;document.body.classList.toggle('portrait',portrait);document.body.classList.toggle('landscape',!portrait);layoutPad()}
 function layoutPad(){const pad=$('pad'),bj=$('bJump'),ba=$('bAct'),hud=$('hud');
- /* Peter Oct 30 9:40 PM: cluster like his screenshot - JUMP big orange far bottom-right, SPARKLE smaller green up-left of it */
+ /* Peter Oct 31 9:10 PM: NES pad - SPARKLE (green) left, JUMP (orange) right, level, both the old SPARKLE size */
  ba.style.left='';bj.style.left='';
  if(portrait){const top=gameTop+gameH,ph=H-top;pad.style.top=top+'px';pad.style.height=ph+'px';
   const big=Math.round(clamp(ph*0.36,92,124)),sm=Math.round(big*0.84),bot=Math.round(clamp(ph*0.14,18,46));
-  bj.style.width=bj.style.height=big+'px';ba.style.width=ba.style.height=sm+'px';
-  bj.style.right='16px';bj.style.bottom=bot+'px';ba.style.right=(16+big+14)+'px';let ab=bot+big*0.42;if(ab+sm>ph-8)ab=ph-sm-8;ba.style.bottom=Math.round(ab)+'px';
+  bj.style.width=bj.style.height=sm+'px';ba.style.width=ba.style.height=sm+'px';bj.style.fontSize=Math.round(Math.min(24,sm*0.27))+'px';
+  bj.style.right='16px';bj.style.bottom=bot+'px';ba.style.right=(16+sm+18)+'px';ba.style.bottom=bot+'px';
   hud.style.top=Math.max(4,gameTop-52)+'px'}
  else{pad.style.top='0';pad.style.height='100%';const big=Math.round(clamp(H*0.21,72,96)),sm=Math.round(big*0.82);
-  bj.style.width=bj.style.height=big+'px';ba.style.width=ba.style.height=sm+'px';
-  bj.style.right='14px';bj.style.bottom='12px';ba.style.right=(14+big+10)+'px';ba.style.bottom=Math.round(12+big*0.18)+'px';hud.style.top='6px'}}
+  bj.style.width=bj.style.height=sm+'px';ba.style.width=ba.style.height=sm+'px';bj.style.fontSize=Math.round(Math.min(24,sm*0.27))+'px';
+  bj.style.right='14px';bj.style.bottom='12px';ba.style.right=(14+sm+16)+'px';ba.style.bottom='12px';hud.style.top='6px'}}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,120));
 /* ---------- input: swipe & hold to move, swipe up to jump (hold = higher), swipe down = drop / ground-pound. NO D-pad. ---------- */
 const K={},VIRT={jump:0,act:0},TOUCH=new Map();
