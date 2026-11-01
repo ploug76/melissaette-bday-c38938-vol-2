@@ -14,7 +14,10 @@ function persist(){try{localStorage.setItem('mt2_save',JSON.stringify(SAVE))}cat
 function candlesFound(li){return (SAVE.c[li]||[]).length}
 function totalCandles(){let n=0;for(let i=0;i<6;i++)n+=candlesFound(i);return n}
 /* ---------- layout ---------- */
-function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
+/* Peter Oct 31 9:12 PM: iPhone cutoff fix - size to the VISIBLE viewport, re-check often */
+function viewWH(){const vv=window.visualViewport,de=document.documentElement;let w=innerWidth||de.clientWidth,h=innerHeight||de.clientHeight;
+ if(de.clientHeight>0)h=Math.min(h,de.clientHeight);if(vv&&vv.scale>0.99&&vv.scale<1.01){w=Math.min(w,vv.width)||w;h=Math.min(h,vv.height)||h}return[Math.max(1,Math.round(w)),Math.max(1,Math.round(h))]}
+function resize(){[W,H]=viewWH();DPR=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
  portrait=H>W*1.1;
  if(portrait){VV=540;S=W/clamp(W*1.05,400,470);gameH=VV*S;if(gameH>H*0.6){S=H*0.6/VV;gameH=VV*S}gameTop=Math.round(clamp((H-gameH)*0.3,56,170))}
  else{VV=clamp(Math.round(540*Math.min(1,(W/H)/2.6)),440,540);S=H/VV;gameH=H;gameTop=0}
@@ -31,6 +34,7 @@ function layoutPad(){const pad=$('pad'),bj=$('bJump'),ba=$('bAct'),hud=$('hud');
   bj.style.width=bj.style.height=sm+'px';ba.style.width=ba.style.height=sm+'px';bj.style.fontSize=Math.round(Math.min(24,sm*0.27))+'px';
   bj.style.right='14px';bj.style.bottom='12px';ba.style.right=(14+sm+16)+'px';ba.style.bottom='12px';hud.style.top='6px'}}
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,120));
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());setInterval(()=>{const [a,b]=viewWH();if(a!==W||b!==H)resize()},400);
 /* ---------- input: swipe & hold to move, swipe up to jump (hold = higher), swipe down = drop / ground-pound. NO D-pad. ---------- */
 const K={},VIRT={jump:0,act:0},TOUCH=new Map();
 const inp={L:0,R:0,U:0,D:0,jump:0,jumpP:0,act:0,actP:0,downP:0};let lastJ=0,lastA=0,lastD=0,swipeJump=0,swipeDown=0;
